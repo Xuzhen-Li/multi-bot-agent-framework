@@ -2,12 +2,9 @@
 
 English | [中文说明](docs/zh/practice.md)
 
-Rules and a small script for splitting work across several AI agents and models: who plans,
-who writes, who reviews, and when to hand a subtask to Gemini or DeepSeek.
+This repository provides a set of rules and a small script for dividing work across several AI agents and models. It helps you decide who plans the work, who writes the output, who reviews it, and when to pass a smaller task to Gemini or DeepSeek.
 
-It started as a Cursor skill for writing Grok Bot prompts with a shared pool of role bots
-([`SKILL.md`](SKILL.md)). The docs below add what public write-ups and papers say about
-multi-agent work, with links.
+It began as a Cursor skill for writing Grok Bot prompts using a shared group of role-based bots ([`SKILL.md`](SKILL.md)). The documentation below adds practical lessons from public write-ups and papers on multi-agent workflows, along with links to each source.
 
 ## Files
 
@@ -31,7 +28,7 @@ mkdir -p ~/.cursor/skills
 ln -sfn "$(pwd)/multi-bot-agent-framework" ~/.cursor/skills/grok-bot-dispatch
 ```
 
-The skill is not auto-attached. Ask the agent to read `SKILL.md` first.
+This skill does not load automatically. Start by asking the agent to read `SKILL.md` first.
 
 ```text
 Read grok-bot-dispatch/SKILL.md and write a Primary prompt.
@@ -43,7 +40,7 @@ The ops seat is busy on another project until that job finishes.
 
 ## Ask another model from a script
 
-Python 3.9 or newer, standard library only.
+You need Python 3.9 or newer, and no extra packages are required because the script uses only the standard library.
 
 ```bash
 export DEEPSEEK_API_KEY=...   # or GEMINI_API_KEY
@@ -54,8 +51,7 @@ python3 scripts/ask_model.py --provider gemini --model gemini-4-hydrogen \
 python3 tests/test_ask_model.py
 ```
 
-`--dry-run` prints the request and makes no network call. Model names and prices were checked
-on 2026-11-15; see [`docs/OUTSOURCING.md`](docs/OUTSOURCING.md) for the pages to recheck.
+Adding `--dry-run` prints the request to your screen without sending anything over the internet. The model names and prices were last checked on 2026-11-15. See [`docs/OUTSOURCING.md`](docs/OUTSOURCING.md) for the pages to check if you want to verify current details.
 
 ## License
 
